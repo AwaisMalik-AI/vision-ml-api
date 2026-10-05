@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
 from app import __version__
-from app.api.routes import ab_tests, agents, auth, datasets, models, monitoring, predict
+from app.api.routes import ab_tests, agents, auth, datasets, drift, models, monitoring, predict
 from app.core.config import settings
 from app.core.database import AsyncSessionLocal, init_db
 from app.models.ml_models import MLModel
@@ -75,6 +75,7 @@ app.include_router(ab_tests.router, prefix="/api/ab-tests", tags=["ab-tests"])
 app.include_router(datasets.router, prefix="/api/datasets", tags=["datasets"])
 app.include_router(monitoring.router, prefix="/api/monitoring", tags=["monitoring"])
 app.include_router(agents.router, prefix="/api/agents", tags=["agents"])
+app.include_router(drift.router, prefix="/api/drift", tags=["drift"])
 
 
 @app.get("/")
