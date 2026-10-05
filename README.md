@@ -2,6 +2,8 @@
 
 Backend API for **registering vision models**, **running inference** (classification, detection, embeddings), **logging predictions**, **A/B testing**, **dataset evaluation**, and **operational monitoring**. Built to demonstrate **ML engineering**, **computer vision pipelines**, **model serving**, and **MLOps-style** patterns to recruiters and hiring managers.
 
+**Latest:** Vision-language explain agent (`POST /api/agents/explain`) with Celery worker `vision.run_explain_agent`.
+
 ## Architecture (ASCII)
 
 **End-to-end flow**

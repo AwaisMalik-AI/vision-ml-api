@@ -6,7 +6,7 @@ celery_app = Celery(
     "vision_ml",
     broker=settings.celery_broker,
     backend=settings.celery_backend,
-    include=["app.tasks.ml_tasks"],
+    include=["app.tasks.ml_tasks", "app.tasks.agent_tasks"],
 )
 
 celery_app.conf.update(

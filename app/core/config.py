@@ -42,6 +42,10 @@ class Settings(BaseSettings):
         description="ONNX Runtime execution providers (e.g. CUDAExecutionProvider)",
     )
 
+    LLM_API_KEY: str | None = None
+    LLM_BASE_URL: str | None = None
+    LLM_MODEL: str = "gpt-4o-mini"
+
     LOG_LEVEL: str = "INFO"
     CORS_ORIGINS: List[str] = Field(
         default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"],

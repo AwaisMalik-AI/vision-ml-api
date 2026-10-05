@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
 from app import __version__
-from app.api.routes import ab_tests, auth, datasets, models, monitoring, predict
+from app.api.routes import ab_tests, agents, auth, datasets, models, monitoring, predict
 from app.core.config import settings
 from app.core.database import AsyncSessionLocal, init_db
 from app.models.ml_models import MLModel
@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="VisionML API",
-    description="Production ML model serving and computer vision platform",
+    description="Production ML model serving, computer vision, and vision-language explain agents",
     version=__version__,
     lifespan=lifespan,
 )
@@ -74,6 +74,7 @@ app.include_router(predict.router, prefix="/api", tags=["predict"])
 app.include_router(ab_tests.router, prefix="/api/ab-tests", tags=["ab-tests"])
 app.include_router(datasets.router, prefix="/api/datasets", tags=["datasets"])
 app.include_router(monitoring.router, prefix="/api/monitoring", tags=["monitoring"])
+app.include_router(agents.router, prefix="/api/agents", tags=["agents"])
 
 
 @app.get("/")
